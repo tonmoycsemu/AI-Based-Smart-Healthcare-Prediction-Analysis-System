@@ -1,0 +1,1883 @@
+{
+  "generated_at": "2026-11-28T07:03:47",
+  "sklearn_version": "1.9.1",
+  "seed": 42,
+  "cleaning_log": [
+    "Diabetes: removed 0 duplicate rows.",
+    "Diabetes: zero values treated as missing (imputed with the training-set median inside the pipeline): {'Glucose': 5, 'BloodPressure': 35, 'SkinThickness': 227, 'Insulin': 374, 'BMI': 11}.",
+    "Heart: removed 0 duplicate rows.",
+    "Heart: '?' markers converted to missing values {'ca': 4, 'thal': 2}; 'ca' imputed with the median and 'thal' with the most frequent category inside the pipeline.",
+    "Heart: target 'num' (0-4) converted to binary: 0 = no disease, 1-4 = disease present.",
+    "Parkinson's: removed 0 duplicate recordings; no missing values found.",
+    "Parkinson's: 195 recordings from 32 subject IDs; the train/test split and cross-validation are grouped by subject so no person appears in both sets."
+  ],
+  "diseases": [
+    {
+      "disease": "diabetes",
+      "eda": {
+        "rows": 768,
+        "features": 8,
+        "dtypes": {
+          "Pregnancies": "int64",
+          "Glucose": "int64",
+          "BloodPressure": "int64",
+          "SkinThickness": "int64",
+          "Insulin": "int64",
+          "BMI": "float64",
+          "DiabetesPedigreeFunction": "float64",
+          "Age": "int64",
+          "Outcome": "int64"
+        },
+        "class_distribution": {
+          "0": 500,
+          "1": 268
+        },
+        "positive_rate": 0.349,
+        "missing_after_cleaning": {},
+        "iqr_outliers": {
+          "Pregnancies": 4,
+          "Glucose": 5,
+          "BloodPressure": 45,
+          "SkinThickness": 1,
+          "Insulin": 34,
+          "BMI": 19,
+          "DiabetesPedigreeFunction": 29,
+          "Age": 9
+        },
+        "ranges": {
+          "Pregnancies": [
+            0.0,
+            17.0
+          ],
+          "Glucose": [
+            0.0,
+            199.0
+          ],
+          "BloodPressure": [
+            0.0,
+            122.0
+          ],
+          "SkinThickness": [
+            0.0,
+            99.0
+          ],
+          "Insulin": [
+            0.0,
+            846.0
+          ],
+          "BMI": [
+            0.0,
+            67.1
+          ],
+          "DiabetesPedigreeFunction": [
+            0.078,
+            2.42
+          ],
+          "Age": [
+            21.0,
+            81.0
+          ]
+        },
+        "outlier_decision": "Outliers flagged with the 1.5*IQR rule were kept: they are plausible measurements, the datasets are small, and scaling/tree models are robust to them."
+      },
+      "split_note": "Stratified 80:20 split (random_state=42); 5-fold stratified CV on the training set.",
+      "train_size": 614,
+      "test_size": 154,
+      "feature_selection": [
+        {
+          "feature": "Glucose",
+          "correlation_with_target": 0.5123,
+          "rf_importance": 0.2679,
+          "selectkbest_f_score": 217.765,
+          "rfe_rank": 1
+        },
+        {
+          "feature": "BMI",
+          "correlation_with_target": 0.3288,
+          "rf_importance": 0.1598,
+          "selectkbest_f_score": 74.169,
+          "rfe_rank": 1
+        },
+        {
+          "feature": "DiabetesPedigreeFunction",
+          "correlation_with_target": 0.1653,
+          "rf_importance": 0.1244,
+          "selectkbest_f_score": 17.195,
+          "rfe_rank": 1
+        },
+        {
+          "feature": "Age",
+          "correlation_with_target": 0.2407,
+          "rf_importance": 0.1214,
+          "selectkbest_f_score": 37.63,
+          "rfe_rank": 2
+        },
+        {
+          "feature": "Insulin",
+          "correlation_with_target": 0.2459,
+          "rf_importance": 0.0906,
+          "selectkbest_f_score": 39.388,
+          "rfe_rank": 3
+        },
+        {
+          "feature": "BloodPressure",
+          "correlation_with_target": 0.1834,
+          "rf_importance": 0.085,
+          "selectkbest_f_score": 21.295,
+          "rfe_rank": 4
+        },
+        {
+          "feature": "Pregnancies",
+          "correlation_with_target": 0.2082,
+          "rf_importance": 0.0794,
+          "selectkbest_f_score": 27.723,
+          "rfe_rank": 1
+        },
+        {
+          "feature": "SkinThickness",
+          "correlation_with_target": 0.2343,
+          "rf_importance": 0.0715,
+          "selectkbest_f_score": 35.535,
+          "rfe_rank": 5
+        }
+      ],
+      "baseline": {
+        "accuracy": 0.6493506493506493,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "roc_auc": 0.5,
+        "specificity": 1.0,
+        "tn": 100,
+        "fp": 0,
+        "fn": 54,
+        "tp": 0,
+        "roc_curve": {
+          "fpr": [
+            0.0,
+            1.0
+          ],
+          "tpr": [
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "active_algorithm": "Random Forest",
+      "selection_rationale": "Random Forest was selected because it achieved the highest selection score (0.764) = mean of cross-validated F1 (0.702), recall (0.776) and ROC-AUC (0.841) minus 0.5 x CV F1 standard deviation (0.017). Selection used only the training data; the test set was used once for the final report.",
+      "trained_at": "2026-11-28T07:04:23",
+      "models": [
+        {
+          "algorithm": "Logistic Regression",
+          "best_params": {
+            "C": 0.1,
+            "class_weight": "balanced"
+          },
+          "cv": {
+            "f1_mean": 0.682340495670685,
+            "f1_std": 0.016830561065094295,
+            "recall_mean": 0.7198228128460686,
+            "roc_auc_mean": 0.8449944629014396,
+            "accuracy_mean": 0.7671064907370384,
+            "precision_mean": 0.6514775772491113
+          },
+          "selection_score": 0.740637309940184,
+          "test": {
+            "accuracy": 0.7077922077922078,
+            "precision": 0.5714285714285714,
+            "recall": 0.6666666666666666,
+            "f1": 0.6153846153846154,
+            "roc_auc": 0.8103703703703704,
+            "specificity": 0.73,
+            "tn": 73,
+            "fp": 27,
+            "fn": 18,
+            "tp": 36,
+            "roc_curve": {
+              "fpr": [
+                0.0,
+                0.0,
+                0.0,
+                0.03,
+                0.03,
+                0.04,
+                0.04,
+                0.05,
+                0.05,
+                0.06,
+                0.06,
+                0.07,
+                0.07,
+                0.09,
+                0.09,
+                0.1,
+                0.1,
+                0.11,
+                0.11,
+                0.18,
+                0.18,
+                0.2,
+                0.2,
+                0.21,
+                0.21,
+                0.22,
+                0.22,
+                0.27,
+                0.27,
+                0.28,
+                0.28,
+                0.3,
+                0.3,
+                0.31,
+                0.31,
+                0.34,
+                0.34,
+                0.35,
+                0.35,
+                0.36,
+                0.36,
+                0.42,
+                0.42,
+                0.45,
+                0.45,
+                0.49,
+                0.49,
+                0.84,
+                0.84,
+                1.0
+              ],
+              "tpr": [
+                0.0,
+                0.0185,
+                0.0926,
+                0.0926,
+                0.1111,
+                0.1111,
+                0.1667,
+                0.1667,
+                0.3148,
+                0.3148,
+                0.3333,
+                0.3333,
+                0.3704,
+                0.3704,
+                0.4074,
+                0.4074,
+                0.463,
+                0.463,
+                0.4815,
+                0.4815,
+                0.5,
+                0.5,
+                0.5556,
+                0.5556,
+                0.5926,
+                0.5926,
+                0.6667,
+                0.6667,
+                0.7037,
+                0.7037,
+                0.7407,
+                0.7407,
+                0.7778,
+                0.7778,
+                0.8148,
+                0.8148,
+                0.8519,
+                0.8519,
+                0.8704,
+                0.8704,
+                0.8889,
+                0.8889,
+                0.9259,
+                0.9259,
+                0.9444,
+                0.9444,
+                0.9815,
+                0.9815,
+                1.0,
+                1.0
+              ]
+            }
+          },
+          "importance": {
+            "Pregnancies": 0.12926,
+            "Glucose": 0.41272,
+            "BloodPressure": 0.007,
+            "SkinThickness": 0.02379,
+            "Insulin": 0.00655,
+            "BMI": 0.24139,
+            "DiabetesPedigreeFunction": 0.10307,
+            "Age": 0.07622
+          },
+          "model_file": "models/all_models/diabetes_logistic_regression.joblib",
+          "is_active": false
+        },
+        {
+          "algorithm": "Random Forest",
+          "best_params": {
+            "class_weight": "balanced",
+            "max_depth": 4,
+            "min_samples_leaf": 5
+          },
+          "cv": {
+            "f1_mean": 0.7023160239588371,
+            "f1_std": 0.01682324274180068,
+            "recall_mean": 0.7757475083056479,
+            "roc_auc_mean": 0.8406298449612402,
+            "accuracy_mean": 0.7703585232573638,
+            "precision_mean": 0.6423490028490029
+          },
+          "selection_score": 0.7644861710376747,
+          "test": {
+            "accuracy": 0.7272727272727273,
+            "precision": 0.5833333333333334,
+            "recall": 0.7777777777777778,
+            "f1": 0.6666666666666666,
+            "roc_auc": 0.8148148148148149,
+            "specificity": 0.7,
+            "tn": 70,
+            "fp": 30,
+            "fn": 12,
+            "tp": 42,
+            "roc_curve": {
+              "fpr": [
+                0.0,
+                0.0,
+                0.0,
+                0.01,
+                0.01,
+                0.02,
+                0.02,
+                0.04,
+                0.04,
+                0.07,
+                0.07,
+                0.08,
+                0.08,
+                0.09,
+                0.09,
+                0.1,
+                0.1,
+                0.11,
+                0.11,
+                0.16,
+                0.16,
+                0.17,
+                0.17,
+                0.18,
+                0.18,
+                0.2,
+                0.2,
+                0.21,
+                0.21,
+                0.23,
+                0.23,
+                0.24,
+                0.24,
+                0.27,
+                0.27,
+                0.3,
+                0.3,
+                0.32,
+                0.32,
+                0.34,
+                0.34,
+                0.39,
+                0.39,
+                0.4,
+                0.4,
+                0.43,
+                0.43,
+                0.48,
+                0.48,
+                0.55,
+                0.55,
+                0.66,
+                0.66,
+                0.81,
+                0.81,
+                1.0
+              ],
+              "tpr": [
+                0.0,
+                0.0185,
+                0.0926,
+                0.0926,
+                0.1852,
+                0.1852,
+                0.2037,
+                0.2037,
+                0.2963,
+                0.2963,
+                0.3333,
+                0.3333,
+                0.3519,
+                0.3519,
+                0.3889,
+                0.3889,
+                0.4444,
+                0.4444,
+                0.4815,
+                0.4815,
+                0.537,
+                0.537,
+                0.5741,
+                0.5741,
+                0.5926,
+                0.5926,
+                0.6296,
+                0.6296,
+                0.6852,
+                0.6852,
+                0.7037,
+                0.7037,
+                0.7407,
+                0.7407,
+                0.7593,
+                0.7593,
+                0.7963,
+                0.7963,
+                0.8148,
+                0.8148,
+                0.8333,
+                0.8333,
+                0.8704,
+                0.8704,
+                0.8889,
+                0.8889,
+                0.9259,
+                0.9259,
+                0.9444,
+                0.9444,
+                0.963,
+                0.963,
+                0.9815,
+                0.9815,
+                1.0,
+                1.0
+              ]
+            }
+          },
+          "importance": {
+            "Pregnancies": 0.04957,
+            "Glucose": 0.37639,
+            "BloodPressure": 0.03646,
+            "SkinThickness": 0.04419,
+            "Insulin": 0.11625,
+            "BMI": 0.18616,
+            "DiabetesPedigreeFunction": 0.06399,
+            "Age": 0.12697
+          },
+          "model_file": "models/all_models/diabetes_random_forest.joblib",
+          "is_active": true
+        },
+        {
+          "algorithm": "Support Vector Machine",
+          "best_params": {
+            "C": 1,
+            "class_weight": "balanced",
+            "gamma": "scale"
+          },
+          "cv": {
+            "f1_mean": 0.6901634795182808,
+            "f1_std": 0.028712556382801648,
+            "recall_mean": 0.7616832779623477,
+            "roc_auc_mean": 0.837141472868217,
+            "accuracy_mean": 0.7605357856857257,
+            "precision_mean": 0.6371952416097366
+          },
+          "selection_score": 0.7486397985915477,
+          "test": {
+            "accuracy": 0.7467532467532467,
+            "precision": 0.6595744680851063,
+            "recall": 0.5740740740740741,
+            "f1": 0.6138613861386139,
+            "roc_auc": 0.8138888888888889,
+            "specificity": 0.84,
+            "tn": 84,
+            "fp": 16,
+            "fn": 23,
+            "tp": 31,
+            "roc_curve": {
+              "fpr": [
+                0.0,
+                0.0,
+                0.0,
+                0.01,
+                0.01,
+                0.03,
+                0.03,
+                0.05,
+                0.05,
+                0.06,
+                0.06,
+                0.08,
+                0.08,
+                0.09,
+                0.09,
+                0.1,
+                0.1,
+                0.12,
+                0.12,
+                0.13,
+                0.13,
+                0.14,
+                0.14,
+                0.17,
+                0.17,
+                0.18,
+                0.18,
+                0.22,
+                0.22,
+                0.24,
+                0.24,
+                0.27,
+                0.27,
+                0.28,
+                0.28,
+                0.29,
+                0.29,
+                0.3,
+                0.3,
+                0.34,
+                0.34,
+                0.35,
+                0.35,
+                0.44,
+                0.44,
+                0.46,
+                0.46,
+                0.52,
+                0.52,
+                0.54,
+                0.54,
+                0.57,
+                0.57,
+                0.59,
+                0.59,
+                0.9,
+                0.9,
+                1.0
+              ],
+              "tpr": [
+                0.0,
+                0.0185,
+                0.0556,
+                0.0556,
+                0.1111,
+                0.1111,
+                0.2407,
+                0.2407,
+                0.2963,
+                0.2963,
+                0.3148,
+                0.3148,
+                0.3519,
+                0.3519,
+                0.3704,
+                0.3704,
+                0.4074,
+                0.4074,
+                0.4259,
+                0.4259,
+                0.5,
+                0.5,
+                0.5741,
+                0.5741,
+                0.6111,
+                0.6111,
+                0.6852,
+                0.6852,
+                0.7037,
+                0.7037,
+                0.7222,
+                0.7222,
+                0.7407,
+                0.7407,
+                0.7593,
+                0.7593,
+                0.8148,
+                0.8148,
+                0.8333,
+                0.8333,
+                0.8519,
+                0.8519,
+                0.8704,
+                0.8704,
+                0.8889,
+                0.8889,
+                0.9074,
+                0.9074,
+                0.9259,
+                0.9259,
+                0.9444,
+                0.9444,
+                0.963,
+                0.963,
+                0.9815,
+                0.9815,
+                1.0,
+                1.0
+              ]
+            }
+          },
+          "importance": {
+            "Pregnancies": 0.05552,
+            "Glucose": 0.5057,
+            "BloodPressure": 0.00051,
+            "SkinThickness": 0.0,
+            "Insulin": 0.04869,
+            "BMI": 0.12641,
+            "DiabetesPedigreeFunction": 0.07751,
+            "Age": 0.18566
+          },
+          "model_file": "models/all_models/diabetes_svm.joblib",
+          "is_active": false
+        },
+        {
+          "algorithm": "Decision Tree",
+          "best_params": {
+            "class_weight": "balanced",
+            "criterion": "gini",
+            "max_depth": 5,
+            "min_samples_leaf": 1
+          },
+          "cv": {
+            "f1_mean": 0.6613592258717592,
+            "f1_std": 0.018555940737761976,
+            "recall_mean": 0.7897009966777409,
+            "roc_auc_mean": 0.7711413344407532,
+            "accuracy_mean": 0.7182327069172332,
+            "precision_mean": 0.5704895754706192
+          },
+          "selection_score": 0.7314558819612034,
+          "test": {
+            "accuracy": 0.7272727272727273,
+            "precision": 0.6111111111111112,
+            "recall": 0.6111111111111112,
+            "f1": 0.6111111111111112,
+            "roc_auc": 0.7706481481481482,
+            "specificity": 0.79,
+            "tn": 79,
+            "fp": 21,
+            "fn": 21,
+            "tp": 33,
+            "roc_curve": {
+              "fpr": [
+                0.0,
+                0.08,
+                0.16,
+                0.19,
+                0.19,
+                0.21,
+                0.23,
+                0.38,
+                0.42,
+                0.44,
+                0.47,
+                0.57,
+                1.0
+              ],
+              "tpr": [
+                0.0,
+                0.2593,
+                0.4259,
+                0.537,
+                0.6111,
+                0.6111,
+                0.6667,
+                0.8333,
+                0.8519,
+                0.8704,
+                0.8704,
+                0.9259,
+                1.0
+              ]
+            }
+          },
+          "importance": {
+            "Pregnancies": 0.03145,
+            "Glucose": 0.47103,
+            "BloodPressure": 0.0,
+            "SkinThickness": 0.03559,
+            "Insulin": 0.08027,
+            "BMI": 0.19567,
+            "DiabetesPedigreeFunction": 0.07733,
+            "Age": 0.10865
+          },
+          "model_file": "models/all_models/diabetes_decision_tree.joblib",
+          "is_active": false
+        }
+      ]
+    },
+    {
+      "disease": "heart",
+      "eda": {
+        "rows": 303,
+        "features": 13,
+        "dtypes": {
+          "age": "float64",
+          "sex": "float64",
+          "cp": "float64",
+          "trestbps": "float64",
+          "chol": "float64",
+          "fbs": "float64",
+          "restecg": "float64",
+          "thalach": "float64",
+          "exang": "float64",
+          "oldpeak": "float64",
+          "slope": "float64",
+          "ca": "float64",
+          "thal": "float64",
+          "num": "int64"
+        },
+        "class_distribution": {
+          "0": 164,
+          "1": 139
+        },
+        "positive_rate": 0.4587,
+        "missing_after_cleaning": {
+          "ca": 4,
+          "thal": 2
+        },
+        "iqr_outliers": {
+          "cp": 23,
+          "trestbps": 9,
+          "chol": 5,
+          "fbs": 45,
+          "thalach": 1,
+          "oldpeak": 5,
+          "ca": 20
+        },
+        "ranges": {
+          "age": [
+            29.0,
+            77.0
+          ],
+          "sex": [
+            0.0,
+            1.0
+          ],
+          "cp": [
+            1.0,
+            4.0
+          ],
+          "trestbps": [
+            94.0,
+            200.0
+          ],
+          "chol": [
+            126.0,
+            564.0
+          ],
+          "fbs": [
+            0.0,
+            1.0
+          ],
+          "restecg": [
+            0.0,
+            2.0
+          ],
+          "thalach": [
+            71.0,
+            202.0
+          ],
+          "exang": [
+            0.0,
+            1.0
+          ],
+          "oldpeak": [
+            0.0,
+            6.2
+          ],
+          "slope": [
+            1.0,
+            3.0
+          ],
+          "ca": [
+            0.0,
+            3.0
+          ],
+          "thal": [
+            3.0,
+            7.0
+          ]
+        },
+        "outlier_decision": "Outliers flagged with the 1.5*IQR rule were kept: they are plausible measurements, the datasets are small, and scaling/tree models are robust to them."
+      },
+      "split_note": "Stratified 80:20 split (random_state=42); 5-fold stratified CV on the training set.",
+      "train_size": 242,
+      "test_size": 61,
+      "feature_selection": [
+        {
+          "feature": "thal",
+          "correlation_with_target": 0.5443,
+          "rf_importance": 0.1364,
+          "selectkbest_f_score": 101.032,
+          "rfe_rank": 1
+        },
+        {
+          "feature": "thalach",
+          "correlation_with_target": -0.4095,
+          "rf_importance": 0.1229,
+          "selectkbest_f_score": 48.347,
+          "rfe_rank": 2
+        },
+        {
+          "feature": "cp",
+          "correlation_with_target": 0.4006,
+          "rf_importance": 0.1198,
+          "selectkbest_f_score": 45.883,
+          "rfe_rank": 1
+        },
+        {
+          "feature": "ca",
+          "correlation_with_target": 0.448,
+          "rf_importance": 0.1076,
+          "selectkbest_f_score": 60.252,
+          "rfe_rank": 1
+        },
+        {
+          "feature": "oldpeak",
+          "correlation_with_target": 0.3922,
+          "rf_importance": 0.0914,
+          "selectkbest_f_score": 43.615,
+          "rfe_rank": 7
+        },
+        {
+          "feature": "age",
+          "correlation_with_target": 0.2097,
+          "rf_importance": 0.0911,
+          "selectkbest_f_score": 11.035,
+          "rfe_rank": 8
+        },
+        {
+          "feature": "chol",
+          "correlation_with_target": 0.0772,
+          "rf_importance": 0.0853,
+          "selectkbest_f_score": 1.439,
+          "rfe_rank": 4
+        },
+        {
+          "feature": "trestbps",
+          "correlation_with_target": 0.1361,
+          "rf_importance": 0.0776,
+          "selectkbest_f_score": 4.528,
+          "rfe_rank": 3
+        },
+        {
+          "feature": "exang",
+          "correlation_with_target": 0.4203,
+          "rf_importance": 0.0528,
+          "selectkbest_f_score": 51.487,
+          "rfe_rank": 1
+        },
+        {
+          "feature": "slope",
+          "correlation_with_target": 0.3233,
+          "rf_importance": 0.0427,
+          "selectkbest_f_score": 28.023,
+          "rfe_rank": 1
+        },
+        {
+          "feature": "sex",
+          "correlation_with_target": 0.3083,
+          "rf_importance": 0.0389,
+          "selectkbest_f_score": 25.215,
+          "rfe_rank": 1
+        },
+        {
+          "feature": "restecg",
+          "correlation_with_target": 0.1604,
+          "rf_importance": 0.0211,
+          "selectkbest_f_score": 6.335,
+          "rfe_rank": 6
+        },
+        {
+          "feature": "fbs",
+          "correlation_with_target": 0.0459,
+          "rf_importance": 0.0126,
+          "selectkbest_f_score": 0.506,
+          "rfe_rank": 5
+        }
+      ],
+      "baseline": {
+        "accuracy": 0.5409836065573771,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "roc_auc": 0.5,
+        "specificity": 1.0,
+        "tn": 33,
+        "fp": 0,
+        "fn": 28,
+        "tp": 0,
+        "roc_curve": {
+          "fpr": [
+            0.0,
+            1.0
+          ],
+          "tpr": [
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "active_algorithm": "Logistic Regression",
+      "selection_rationale": "Logistic Regression was selected because it achieved the highest selection score (0.847) = mean of cross-validated F1 (0.844), recall (0.828) and ROC-AUC (0.908) minus 0.5 x CV F1 standard deviation (0.026). Selection used only the training data; the test set was used once for the final report.",
+      "trained_at": "2026-11-28T07:05:01",
+      "models": [
+        {
+          "algorithm": "Logistic Regression",
+          "best_params": {
+            "C": 1,
+            "class_weight": "balanced"
+          },
+          "cv": {
+            "f1_mean": 0.8443684770514037,
+            "f1_std": 0.02639401709713496,
+            "recall_mean": 0.8280632411067194,
+            "roc_auc_mean": 0.9081996103735236,
+            "accuracy_mean": 0.8593537414965986,
+            "precision_mean": 0.8697348418172217
+          },
+          "selection_score": 0.8470134342953148,
+          "test": {
+            "accuracy": 0.8688524590163934,
+            "precision": 0.8125,
+            "recall": 0.9285714285714286,
+            "f1": 0.8666666666666667,
+            "roc_auc": 0.9577922077922079,
+            "specificity": 0.8181818181818182,
+            "tn": 27,
+            "fp": 6,
+            "fn": 2,
+            "tp": 26,
+            "roc_curve": {
+              "fpr": [
+                0.0,
+                0.0,
+                0.0,
+                0.0303,
+                0.0303,
+                0.1818,
+                0.1818,
+                0.303,
+                0.303,
+                1.0
+              ],
+              "tpr": [
+                0.0,
+                0.0357,
+                0.2857,
+                0.2857,
+                0.8929,
+                0.8929,
+                0.9643,
+                0.9643,
+                1.0,
+                1.0
+              ]
+            }
+          },
+          "importance": {
+            "age": 0.00849,
+            "sex": 0.13307,
+            "cp": 0.22548,
+            "trestbps": 0.03372,
+            "chol": 0.01917,
+            "fbs": 0.02116,
+            "restecg": 0.04925,
+            "thalach": 0.03729,
+            "exang": 0.05351,
+            "oldpeak": 0.01924,
+            "slope": 0.12079,
+            "ca": 0.11352,
+            "thal": 0.16531
+          },
+          "model_file": "models/all_models/heart_logistic_regression.joblib",
+          "is_active": true
+        },
+        {
+          "algorithm": "Random Forest",
+          "best_params": {
+            "class_weight": "None",
+            "max_depth": "None",
+            "min_samples_leaf": 5
+          },
+          "cv": {
+            "f1_mean": 0.8062880143112701,
+            "f1_std": 0.04529587646087225,
+            "recall_mean": 0.782608695652174,
+            "roc_auc_mean": 0.9002533698185873,
+            "accuracy_mean": 0.8305272108843538,
+            "precision_mean": 0.8390875654609669
+          },
+          "selection_score": 0.807068755030241,
+          "test": {
+            "accuracy": 0.8852459016393442,
+            "precision": 0.8387096774193549,
+            "recall": 0.9285714285714286,
+            "f1": 0.8813559322033898,
+            "roc_auc": 0.9588744588744589,
+            "specificity": 0.8484848484848485,
+            "tn": 28,
+            "fp": 5,
+            "fn": 2,
+            "tp": 26,
+            "roc_curve": {
+              "fpr": [
+                0.0,
+                0.0,
+                0.0,
+                0.0303,
+                0.0303,
+                0.0909,
+                0.0909,
+                0.1818,
+                0.1818,
+                0.3636,
+                0.3636,
+                1.0
+              ],
+              "tpr": [
+                0.0,
+                0.0357,
+                0.4286,
+                0.4286,
+                0.8214,
+                0.8214,
+                0.9286,
+                0.9286,
+                0.9643,
+                0.9643,
+                1.0,
+                1.0
+              ]
+            }
+          },
+          "importance": {
+            "age": 0.05252,
+            "sex": 0.03361,
+            "cp": 0.1373,
+            "trestbps": 0.0338,
+            "chol": 0.03911,
+            "fbs": 0.00182,
+            "restecg": 0.02117,
+            "thalach": 0.08539,
+            "exang": 0.06002,
+            "oldpeak": 0.08683,
+            "slope": 0.06327,
+            "ca": 0.12724,
+            "thal": 0.25794
+          },
+          "model_file": "models/all_models/heart_random_forest.joblib",
+          "is_active": false
+        },
+        {
+          "algorithm": "Support Vector Machine",
+          "best_params": {
+            "C": 1,
+            "class_weight": "None",
+            "gamma": 0.01
+          },
+          "cv": {
+            "f1_mean": 0.8363180063180063,
+            "f1_std": 0.025833229047573153,
+            "recall_mean": 0.7652173913043478,
+            "roc_auc_mean": 0.9043771043771045,
+            "accuracy_mean": 0.8636054421768706,
+            "precision_mean": 0.9276190476190476
+          },
+          "selection_score": 0.8223875528093664,
+          "test": {
+            "accuracy": 0.8852459016393442,
+            "precision": 0.8387096774193549,
+            "recall": 0.9285714285714286,
+            "f1": 0.8813559322033898,
+            "roc_auc": 0.95995670995671,
+            "specificity": 0.8484848484848485,
+            "tn": 28,
+            "fp": 5,
+            "fn": 2,
+            "tp": 26,
+            "roc_curve": {
+              "fpr": [
+                0.0,
+                0.0,
+                0.0,
+                0.0303,
+                0.0303,
+                0.2727,
+                0.2727,
+                0.3636,
+                0.3636,
+                1.0
+              ],
+              "tpr": [
+                0.0,
+                0.0357,
+                0.3571,
+                0.3571,
+                0.9286,
+                0.9286,
+                0.9643,
+                0.9643,
+                1.0,
+                1.0
+              ]
+            }
+          },
+          "importance": {
+            "age": 0.0,
+            "sex": 0.0,
+            "cp": 0.15262,
+            "trestbps": 0.00968,
+            "chol": 0.0,
+            "fbs": 0.0,
+            "restecg": 0.0,
+            "thalach": 0.10478,
+            "exang": 0.06321,
+            "oldpeak": 0.10735,
+            "slope": 0.04186,
+            "ca": 0.42255,
+            "thal": 0.09795
+          },
+          "model_file": "models/all_models/heart_svm.joblib",
+          "is_active": false
+        },
+        {
+          "algorithm": "Decision Tree",
+          "best_params": {
+            "class_weight": "balanced",
+            "criterion": "gini",
+            "max_depth": 3,
+            "min_samples_leaf": 10
+          },
+          "cv": {
+            "f1_mean": 0.7732542819499341,
+            "f1_std": 0.05702363990571765,
+            "recall_mean": 0.783399209486166,
+            "roc_auc_mean": 0.8459863405515579,
+            "accuracy_mean": 0.789030612244898,
+            "precision_mean": 0.7638339920948617
+          },
+          "selection_score": 0.7723681240430272,
+          "test": {
+            "accuracy": 0.8688524590163934,
+            "precision": 0.8571428571428571,
+            "recall": 0.8571428571428571,
+            "f1": 0.8571428571428571,
+            "roc_auc": 0.8712121212121212,
+            "specificity": 0.8787878787878788,
+            "tn": 29,
+            "fp": 4,
+            "fn": 4,
+            "tp": 24,
+            "roc_curve": {
+              "fpr": [
+                0.0,
+                0.0606,
+                0.1212,
+                0.1212,
+                0.2727,
+                0.3939,
+                0.5455,
+                1.0
+              ],
+              "tpr": [
+                0.0,
+                0.4286,
+                0.5714,
+                0.8571,
+                0.8571,
+                0.9286,
+                0.9643,
+                1.0
+              ]
+            }
+          },
+          "importance": {
+            "age": 0.03974,
+            "sex": 0.0,
+            "cp": 0.18183,
+            "trestbps": 0.0,
+            "chol": 0.0,
+            "fbs": 0.0,
+            "restecg": 0.0,
+            "thalach": 0.0,
+            "exang": 0.0,
+            "oldpeak": 0.05727,
+            "slope": 0.0,
+            "ca": 0.18101,
+            "thal": 0.54014
+          },
+          "model_file": "models/all_models/heart_decision_tree.joblib",
+          "is_active": false
+        }
+      ]
+    },
+    {
+      "disease": "parkinson",
+      "eda": {
+        "rows": 195,
+        "features": 22,
+        "dtypes": {
+          "name": "str",
+          "MDVP:Fo(Hz)": "float64",
+          "MDVP:Fhi(Hz)": "float64",
+          "MDVP:Flo(Hz)": "float64",
+          "MDVP:Jitter(%)": "float64",
+          "MDVP:Jitter(Abs)": "float64",
+          "MDVP:RAP": "float64",
+          "MDVP:PPQ": "float64",
+          "Jitter:DDP": "float64",
+          "MDVP:Shimmer": "float64",
+          "MDVP:Shimmer(dB)": "float64",
+          "Shimmer:APQ3": "float64",
+          "Shimmer:APQ5": "float64",
+          "MDVP:APQ": "float64",
+          "Shimmer:DDA": "float64",
+          "NHR": "float64",
+          "HNR": "float64",
+          "status": "int64",
+          "RPDE": "float64",
+          "DFA": "float64",
+          "spread1": "float64",
+          "spread2": "float64",
+          "D2": "float64",
+          "PPE": "float64"
+        },
+        "class_distribution": {
+          "0": 48,
+          "1": 147
+        },
+        "positive_rate": 0.7538,
+        "missing_after_cleaning": {},
+        "iqr_outliers": {
+          "MDVP:Fhi(Hz)": 11,
+          "MDVP:Flo(Hz)": 9,
+          "MDVP:Jitter(%)": 14,
+          "MDVP:Jitter(Abs)": 7,
+          "MDVP:RAP": 14,
+          "MDVP:PPQ": 15,
+          "Jitter:DDP": 14,
+          "MDVP:Shimmer": 8,
+          "MDVP:Shimmer(dB)": 10,
+          "Shimmer:APQ3": 6,
+          "Shimmer:APQ5": 13,
+          "MDVP:APQ": 12,
+          "Shimmer:DDA": 6,
+          "NHR": 19,
+          "HNR": 3,
+          "spread1": 4,
+          "spread2": 2,
+          "D2": 1,
+          "PPE": 5
+        },
+        "ranges": {
+          "MDVP:Fo(Hz)": [
+            88.333,
+            260.105
+          ],
+          "MDVP:Fhi(Hz)": [
+            102.145,
+            592.03
+          ],
+          "MDVP:Flo(Hz)": [
+            65.476,
+            239.17
+          ],
+          "MDVP:Jitter(%)": [
+            0.00168,
+            0.03316
+          ],
+          "MDVP:Jitter(Abs)": [
+            7e-06,
+            0.00026
+          ],
+          "MDVP:RAP": [
+            0.00068,
+            0.02144
+          ],
+          "MDVP:PPQ": [
+            0.00092,
+            0.01958
+          ],
+          "Jitter:DDP": [
+            0.00204,
+            0.06433
+          ],
+          "MDVP:Shimmer": [
+            0.00954,
+            0.11908
+          ],
+          "MDVP:Shimmer(dB)": [
+            0.085,
+            1.302
+          ],
+          "Shimmer:APQ3": [
+            0.00455,
+            0.05647
+          ],
+          "Shimmer:APQ5": [
+            0.0057,
+            0.0794
+          ],
+          "MDVP:APQ": [
+            0.00719,
+            0.13778
+          ],
+          "Shimmer:DDA": [
+            0.01364,
+            0.16942
+          ],
+          "NHR": [
+            0.00065,
+            0.31482
+          ],
+          "HNR": [
+            8.441,
+            33.047
+          ],
+          "RPDE": [
+            0.25657,
+            0.685151
+          ],
+          "DFA": [
+            0.574282,
+            0.825288
+          ],
+          "spread1": [
+            -7.964984,
+            -2.434031
+          ],
+          "spread2": [
+            0.006274,
+            0.450493
+          ],
+          "D2": [
+            1.423287,
+            3.671155
+          ],
+          "PPE": [
+            0.044539,
+            0.527367
+          ]
+        },
+        "outlier_decision": "Outliers flagged with the 1.5*IQR rule were kept: they are plausible measurements, the datasets are small, and scaling/tree models are robust to them."
+      },
+      "split_note": "Subject-wise stratified split: 26 subjects for training, 6 different subjects for testing; 5-fold stratified group CV on the training set.",
+      "train_size": 158,
+      "test_size": 37,
+      "feature_selection": [
+        {
+          "feature": "PPE",
+          "correlation_with_target": 0.5697,
+          "rf_importance": 0.1529,
+          "selectkbest_f_score": 74.954,
+          "rfe_rank": 1
+        },
+        {
+          "feature": "spread1",
+          "correlation_with_target": 0.59,
+          "rf_importance": 0.1254,
+          "selectkbest_f_score": 83.309,
+          "rfe_rank": 1
+        },
+        {
+          "feature": "MDVP:Fo(Hz)",
+          "correlation_with_target": -0.4883,
+          "rf_importance": 0.0861,
+          "selectkbest_f_score": 48.843,
+          "rfe_rank": 1
+        },
+        {
+          "feature": "MDVP:Flo(Hz)",
+          "correlation_with_target": -0.4412,
+          "rf_importance": 0.0724,
+          "selectkbest_f_score": 37.706,
+          "rfe_rank": 6
+        },
+        {
+          "feature": "spread2",
+          "correlation_with_target": 0.4756,
+          "rf_importance": 0.0621,
+          "selectkbest_f_score": 45.595,
+          "rfe_rank": 1
+        },
+        {
+          "feature": "NHR",
+          "correlation_with_target": 0.1564,
+          "rf_importance": 0.0555,
+          "selectkbest_f_score": 3.912,
+          "rfe_rank": 9
+        },
+        {
+          "feature": "MDVP:Fhi(Hz)",
+          "correlation_with_target": -0.131,
+          "rf_importance": 0.0529,
+          "selectkbest_f_score": 2.726,
+          "rfe_rank": 12
+        },
+        {
+          "feature": "MDVP:Jitter(Abs)",
+          "correlation_with_target": 0.3109,
+          "rf_importance": 0.0394,
+          "selectkbest_f_score": 16.687,
+          "rfe_rank": 3
+        },
+        {
+          "feature": "Jitter:DDP",
+          "correlation_with_target": 0.2127,
+          "rf_importance": 0.0334,
+          "selectkbest_f_score": 7.393,
+          "rfe_rank": 4
+        },
+        {
+          "feature": "MDVP:RAP",
+          "correlation_with_target": 0.2127,
+          "rf_importance": 0.0333,
+          "selectkbest_f_score": 7.392,
+          "rfe_rank": 7
+        },
+        {
+          "feature": "MDVP:APQ",
+          "correlation_with_target": 0.3821,
+          "rf_importance": 0.032,
+          "selectkbest_f_score": 26.671,
+          "rfe_rank": 1
+        },
+        {
+          "feature": "D2",
+          "correlation_with_target": 0.3288,
+          "rf_importance": 0.0312,
+          "selectkbest_f_score": 18.915,
+          "rfe_rank": 1
+        },
+        {
+          "feature": "RPDE",
+          "correlation_with_target": 0.3725,
+          "rf_importance": 0.031,
+          "selectkbest_f_score": 25.129,
+          "rfe_rank": 5
+        },
+        {
+          "feature": "MDVP:PPQ",
+          "correlation_with_target": 0.261,
+          "rf_importance": 0.0272,
+          "selectkbest_f_score": 11.406,
+          "rfe_rank": 8
+        },
+        {
+          "feature": "Shimmer:DDA",
+          "correlation_with_target": 0.2773,
+          "rf_importance": 0.0243,
+          "selectkbest_f_score": 12.998,
+          "rfe_rank": 1
+        },
+        {
+          "feature": "HNR",
+          "correlation_with_target": -0.3134,
+          "rf_importance": 0.0236,
+          "selectkbest_f_score": 16.992,
+          "rfe_rank": 1
+        },
+        {
+          "feature": "MDVP:Jitter(%)",
+          "correlation_with_target": 0.2285,
+          "rf_importance": 0.0227,
+          "selectkbest_f_score": 8.596,
+          "rfe_rank": 1
+        },
+        {
+          "feature": "Shimmer:APQ3",
+          "correlation_with_target": 0.2773,
+          "rf_importance": 0.0222,
+          "selectkbest_f_score": 12.999,
+          "rfe_rank": 1
+        },
+        {
+          "feature": "Shimmer:APQ5",
+          "correlation_with_target": 0.3076,
+          "rf_importance": 0.022,
+          "selectkbest_f_score": 16.302,
+          "rfe_rank": 1
+        },
+        {
+          "feature": "DFA",
+          "correlation_with_target": 0.1444,
+          "rf_importance": 0.019,
+          "selectkbest_f_score": 3.323,
+          "rfe_rank": 2
+        },
+        {
+          "feature": "MDVP:Shimmer",
+          "correlation_with_target": 0.3155,
+          "rf_importance": 0.0185,
+          "selectkbest_f_score": 17.248,
+          "rfe_rank": 10
+        },
+        {
+          "feature": "MDVP:Shimmer(dB)",
+          "correlation_with_target": 0.3091,
+          "rf_importance": 0.0128,
+          "selectkbest_f_score": 16.479,
+          "rfe_rank": 11
+        }
+      ],
+      "baseline": {
+        "accuracy": 0.8378378378378378,
+        "precision": 0.8378378378378378,
+        "recall": 1.0,
+        "f1": 0.9117647058823529,
+        "roc_auc": 0.5,
+        "specificity": 0.0,
+        "tn": 0,
+        "fp": 6,
+        "fn": 0,
+        "tp": 31,
+        "roc_curve": {
+          "fpr": [
+            0.0,
+            1.0
+          ],
+          "tpr": [
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "active_algorithm": "Support Vector Machine",
+      "selection_rationale": "Support Vector Machine was selected because it achieved the highest selection score (0.838) = mean of cross-validated F1 (0.881), recall (0.933) and ROC-AUC (0.796) minus 0.5 x CV F1 standard deviation (0.064). Selection used only the training data; the test set was used once for the final report.",
+      "trained_at": "2026-11-28T07:06:26",
+      "models": [
+        {
+          "algorithm": "Logistic Regression",
+          "best_params": {
+            "C": 0.1,
+            "class_weight": "None",
+            "selector_k": 8
+          },
+          "cv": {
+            "f1_mean": 0.8588062088062088,
+            "f1_std": 0.11505620444759648,
+            "recall_mean": 0.9,
+            "roc_auc_mean": 0.8044853801169591,
+            "accuracy_mean": 0.8025806451612902,
+            "precision_mean": 0.8579057071960298
+          },
+          "selection_score": 0.7969024274172578,
+          "test": {
+            "accuracy": 0.8378378378378378,
+            "precision": 0.8378378378378378,
+            "recall": 1.0,
+            "f1": 0.9117647058823529,
+            "roc_auc": 0.8763440860215054,
+            "specificity": 0.0,
+            "tn": 0,
+            "fp": 6,
+            "fn": 0,
+            "tp": 31,
+            "roc_curve": {
+              "fpr": [
+                0.0,
+                0.0,
+                0.0,
+                0.1667,
+                0.1667,
+                0.3333,
+                0.3333,
+                0.5,
+                0.5,
+                1.0
+              ],
+              "tpr": [
+                0.0,
+                0.0323,
+                0.7097,
+                0.7097,
+                0.7419,
+                0.7419,
+                0.8065,
+                0.8065,
+                1.0,
+                1.0
+              ]
+            }
+          },
+          "importance": {
+            "MDVP:Fo(Hz)": 0.17193,
+            "MDVP:Fhi(Hz)": 0.0,
+            "MDVP:Flo(Hz)": 0.01848,
+            "MDVP:Jitter(%)": 0.0,
+            "MDVP:Jitter(Abs)": 0.0,
+            "MDVP:RAP": 0.0,
+            "MDVP:PPQ": 0.0,
+            "Jitter:DDP": 0.0,
+            "MDVP:Shimmer": 0.0,
+            "MDVP:Shimmer(dB)": 0.0,
+            "Shimmer:APQ3": 0.0,
+            "Shimmer:APQ5": 0.0,
+            "MDVP:APQ": 0.11301,
+            "Shimmer:DDA": 0.0,
+            "NHR": 0.0,
+            "HNR": 0.0,
+            "RPDE": 0.0147,
+            "DFA": 0.0,
+            "spread1": 0.20352,
+            "spread2": 0.12999,
+            "D2": 0.15051,
+            "PPE": 0.19786
+          },
+          "model_file": "models/all_models/parkinson_logistic_regression.joblib",
+          "is_active": false
+        },
+        {
+          "algorithm": "Random Forest",
+          "best_params": {
+            "class_weight": "None",
+            "max_depth": 4,
+            "min_samples_leaf": 1,
+            "selector_k": 8
+          },
+          "cv": {
+            "f1_mean": 0.8612398454849629,
+            "f1_std": 0.09239863783397424,
+            "recall_mean": 0.8916666666666666,
+            "roc_auc_mean": 0.8005248538011696,
+            "accuracy_mean": 0.8023655913978495,
+            "precision_mean": 0.8653379416282643
+          },
+          "selection_score": 0.8049444697339458,
+          "test": {
+            "accuracy": 0.8378378378378378,
+            "precision": 0.8378378378378378,
+            "recall": 1.0,
+            "f1": 0.9117647058823529,
+            "roc_auc": 0.8225806451612904,
+            "specificity": 0.0,
+            "tn": 0,
+            "fp": 6,
+            "fn": 0,
+            "tp": 31,
+            "roc_curve": {
+              "fpr": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.3333,
+                0.3333,
+                0.5,
+                0.5,
+                1.0
+              ],
+              "tpr": [
+                0.0,
+                0.0323,
+                0.1613,
+                0.2258,
+                0.5806,
+                0.5806,
+                0.7742,
+                0.7742,
+                1.0,
+                1.0
+              ]
+            }
+          },
+          "importance": {
+            "MDVP:Fo(Hz)": 0.15812,
+            "MDVP:Fhi(Hz)": 0.0,
+            "MDVP:Flo(Hz)": 0.13241,
+            "MDVP:Jitter(%)": 0.0,
+            "MDVP:Jitter(Abs)": 0.0,
+            "MDVP:RAP": 0.0,
+            "MDVP:PPQ": 0.0,
+            "Jitter:DDP": 0.0,
+            "MDVP:Shimmer": 0.0,
+            "MDVP:Shimmer(dB)": 0.0,
+            "Shimmer:APQ3": 0.0,
+            "Shimmer:APQ5": 0.0,
+            "MDVP:APQ": 0.07274,
+            "Shimmer:DDA": 0.0,
+            "NHR": 0.0,
+            "HNR": 0.0,
+            "RPDE": 0.05193,
+            "DFA": 0.0,
+            "spread1": 0.19889,
+            "spread2": 0.11194,
+            "D2": 0.06534,
+            "PPE": 0.20862
+          },
+          "model_file": "models/all_models/parkinson_random_forest.joblib",
+          "is_active": false
+        },
+        {
+          "algorithm": "Support Vector Machine",
+          "best_params": {
+            "C": 1,
+            "class_weight": "None",
+            "gamma": 0.01,
+            "selector_k": 8
+          },
+          "cv": {
+            "f1_mean": 0.8810924073990277,
+            "f1_std": 0.06376100879961243,
+            "recall_mean": 0.9333333333333333,
+            "roc_auc_mean": 0.7962061403508771,
+            "accuracy_mean": 0.8225806451612904,
+            "precision_mean": 0.8535256166982922
+          },
+          "selection_score": 0.8383301226279398,
+          "test": {
+            "accuracy": 0.8378378378378378,
+            "precision": 0.8378378378378378,
+            "recall": 1.0,
+            "f1": 0.9117647058823529,
+            "roc_auc": 0.8225806451612904,
+            "specificity": 0.0,
+            "tn": 0,
+            "fp": 6,
+            "fn": 0,
+            "tp": 31,
+            "roc_curve": {
+              "fpr": [
+                0.0,
+                0.0,
+                0.0,
+                0.1667,
+                0.1667,
+                0.3333,
+                0.3333,
+                0.5,
+                0.5,
+                0.6667,
+                0.6667,
+                0.8333,
+                0.8333,
+                1.0
+              ],
+              "tpr": [
+                0.0,
+                0.0323,
+                0.6774,
+                0.6774,
+                0.7419,
+                0.7419,
+                0.7742,
+                0.7742,
+                0.8387,
+                0.8387,
+                0.9032,
+                0.9032,
+                1.0,
+                1.0
+              ]
+            }
+          },
+          "importance": {
+            "MDVP:Fo(Hz)": 0.0,
+            "MDVP:Fhi(Hz)": 0.0,
+            "MDVP:Flo(Hz)": 0.06389,
+            "MDVP:Jitter(%)": 0.0,
+            "MDVP:Jitter(Abs)": 0.0,
+            "MDVP:RAP": 0.0,
+            "MDVP:PPQ": 0.0,
+            "Jitter:DDP": 0.0,
+            "MDVP:Shimmer": 0.0,
+            "MDVP:Shimmer(dB)": 0.0,
+            "Shimmer:APQ3": 0.0,
+            "Shimmer:APQ5": 0.0,
+            "MDVP:APQ": 0.23328,
+            "Shimmer:DDA": 0.0,
+            "NHR": 0.0,
+            "HNR": 0.0,
+            "RPDE": 0.05052,
+            "DFA": 0.0,
+            "spread1": 0.20802,
+            "spread2": 0.05052,
+            "D2": 0.23626,
+            "PPE": 0.1575
+          },
+          "model_file": "models/all_models/parkinson_svm.joblib",
+          "is_active": true
+        },
+        {
+          "algorithm": "Decision Tree",
+          "best_params": {
+            "class_weight": "balanced",
+            "criterion": "gini",
+            "max_depth": 4,
+            "min_samples_leaf": 1,
+            "selector_k": 8
+          },
+          "cv": {
+            "f1_mean": 0.8813234865820678,
+            "f1_std": 0.07394351248485546,
+            "recall_mean": 0.873140350877193,
+            "roc_auc_mean": 0.7851812865497075,
+            "accuracy_mean": 0.8286021505376343,
+            "precision_mean": 0.9062044534412955
+          },
+          "selection_score": 0.8095766184272284,
+          "test": {
+            "accuracy": 0.7297297297297297,
+            "precision": 0.8387096774193549,
+            "recall": 0.8387096774193549,
+            "f1": 0.8387096774193549,
+            "roc_auc": 0.5053763440860215,
+            "specificity": 0.16666666666666666,
+            "tn": 1,
+            "fp": 5,
+            "fn": 5,
+            "tp": 26,
+            "roc_curve": {
+              "fpr": [
+                0.0,
+                0.8333,
+                0.8333,
+                1.0
+              ],
+              "tpr": [
+                0.0,
+                0.8387,
+                0.871,
+                1.0
+              ]
+            }
+          },
+          "importance": {
+            "MDVP:Fo(Hz)": 0.24506,
+            "MDVP:Fhi(Hz)": 0.0,
+            "MDVP:Flo(Hz)": 0.0203,
+            "MDVP:Jitter(%)": 0.0,
+            "MDVP:Jitter(Abs)": 0.0,
+            "MDVP:RAP": 0.0,
+            "MDVP:PPQ": 0.0,
+            "Jitter:DDP": 0.0,
+            "MDVP:Shimmer": 0.0,
+            "MDVP:Shimmer(dB)": 0.0,
+            "Shimmer:APQ3": 0.0,
+            "Shimmer:APQ5": 0.0,
+            "MDVP:APQ": 0.10603,
+            "Shimmer:DDA": 0.0,
+            "NHR": 0.0,
+            "HNR": 0.0,
+            "RPDE": 0.14662,
+            "DFA": 0.0,
+            "spread1": 0.03388,
+            "spread2": 0.0,
+            "D2": 0.0,
+            "PPE": 0.44811
+          },
+          "model_file": "models/all_models/parkinson_decision_tree.joblib",
+          "is_active": false
+        }
+      ]
+    }
+  ]
+}

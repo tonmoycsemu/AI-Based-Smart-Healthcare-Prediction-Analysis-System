@@ -1,0 +1,33 @@
+[server]
+port = 8501
+headless = false
+runOnSave = false
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"
+showErrorDetails = "none"
+
+[theme]
+base = "light"
+primaryColor = "#0E7C86"
+backgroundColor = "#F3F7F6"
+secondaryBackgroundColor = "#E7EFED"
+textColor = "#1C2B2D"
+borderColor = "#D3DFDC"
+showWidgetBorder = true
+baseRadius = "6px"
+font = "Avenir Next, Avenir, Segoe UI, Helvetica Neue, Arial, sans-serif"
+headingFont = "Avenir Next, Avenir, Segoe UI, Helvetica Neue, Arial, sans-serif"
+headingFontWeights = [700, 650, 600, 600, 600, 600]
+headingFontSizes = ["2.1rem", "1.55rem", "1.2rem", "1.05rem", "1rem", "0.95rem"]
+chartCategoricalColors = ["#0E7C86", "#C2415B", "#5B4DB7", "#B45309", "#2F7D5B", "#6B7F82"]
+
+[theme.sidebar]
+backgroundColor = "#12343B"
+secondaryBackgroundColor = "#1C4851"
+textColor = "#E4EFEC"
+primaryColor = "#7FD1D3"
+borderColor = "#2A5A63"

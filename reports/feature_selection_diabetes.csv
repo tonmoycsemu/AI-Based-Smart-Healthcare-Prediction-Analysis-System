@@ -1,0 +1,9 @@
+feature,correlation_with_target,rf_importance,selectkbest_f_score,rfe_rank
+Glucose,0.5123,0.2679,217.765,1
+BMI,0.3288,0.1598,74.169,1
+DiabetesPedigreeFunction,0.1653,0.1244,17.195,1
+Age,0.2407,0.1214,37.63,2
+Insulin,0.2459,0.0906,39.388,3
+BloodPressure,0.1834,0.085,21.295,4
+Pregnancies,0.2082,0.0794,27.723,1
+SkinThickness,0.2343,0.0715,35.535,5

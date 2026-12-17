@@ -1,0 +1,271 @@
+{
+  "disease": "diabetes",
+  "disease_label": "Diabetes",
+  "algorithm": "Random Forest",
+  "model_name": "Random Forest",
+  "model_version": "v1.0-20261128",
+  "feature_list": [
+    "Pregnancies",
+    "Glucose",
+    "BloodPressure",
+    "SkinThickness",
+    "Insulin",
+    "BMI",
+    "DiabetesPedigreeFunction",
+    "Age"
+  ],
+  "trained_at": "2026-11-28T07:04:23",
+  "sklearn_version": "1.9.1",
+  "best_params": {
+    "class_weight": "balanced",
+    "max_depth": 4,
+    "min_samples_leaf": 5
+  },
+  "test_metrics": {
+    "accuracy": 0.7272727272727273,
+    "precision": 0.5833333333333334,
+    "recall": 0.7777777777777778,
+    "f1": 0.6666666666666666,
+    "roc_auc": 0.8148148148148149,
+    "specificity": 0.7,
+    "tn": 70,
+    "fp": 30,
+    "fn": 12,
+    "tp": 42
+  },
+  "cv_metrics": {
+    "f1_mean": 0.7023160239588371,
+    "f1_std": 0.01682324274180068,
+    "recall_mean": 0.7757475083056479,
+    "roc_auc_mean": 0.8406298449612402,
+    "accuracy_mean": 0.7703585232573638,
+    "precision_mean": 0.6423490028490029
+  },
+  "selection_score": 0.7644861710376747,
+  "selection_rationale": "Random Forest was selected because it achieved the highest selection score (0.764) = mean of cross-validated F1 (0.702), recall (0.776) and ROC-AUC (0.841) minus 0.5 x CV F1 standard deviation (0.017). Selection used only the training data; the test set was used once for the final report.",
+  "feature_importance": {
+    "Pregnancies": 0.04957,
+    "Glucose": 0.37639,
+    "BloodPressure": 0.03646,
+    "SkinThickness": 0.04419,
+    "Insulin": 0.11625,
+    "BMI": 0.18616,
+    "DiabetesPedigreeFunction": 0.06399,
+    "Age": 0.12697
+  },
+  "importance_method": "Impurity-based (mean decrease in Gini)",
+  "feature_stats": {
+    "Pregnancies": {
+      "mean": 3.84505,
+      "median": 3.0,
+      "min": 0.0,
+      "max": 17.0,
+      "q25": 1.0,
+      "q75": 6.0,
+      "mean_positive": 4.86567,
+      "mean_negative": 3.298,
+      "warn_min": -4.25,
+      "warn_max": 21.25
+    },
+    "Glucose": {
+      "mean": 121.68676,
+      "median": 117.0,
+      "min": 44.0,
+      "max": 199.0,
+      "q25": 99.0,
+      "q75": 141.0,
+      "mean_positive": 142.31955,
+      "mean_negative": 110.64386,
+      "warn_min": 5.25,
+      "warn_max": 237.75
+    },
+    "BloodPressure": {
+      "mean": 72.40518,
+      "median": 72.0,
+      "min": 24.0,
+      "max": 122.0,
+      "q25": 64.0,
+      "q75": 80.0,
+      "mean_positive": 75.32143,
+      "mean_negative": 70.87734,
+      "warn_min": -0.5,
+      "warn_max": 146.5
+    },
+    "SkinThickness": {
+      "mean": 29.15342,
+      "median": 29.0,
+      "min": 7.0,
+      "max": 99.0,
+      "q25": 22.0,
+      "q75": 36.0,
+      "mean_positive": 33.0,
+      "mean_negative": 27.23546,
+      "warn_min": -16.0,
+      "warn_max": 122.0
+    },
+    "Insulin": {
+      "mean": 155.54822,
+      "median": 125.0,
+      "min": 14.0,
+      "max": 846.0,
+      "q25": 76.25,
+      "q75": 190.0,
+      "mean_positive": 206.84615,
+      "mean_negative": 130.28788,
+      "warn_min": -194.0,
+      "warn_max": 1054.0
+    },
+    "BMI": {
+      "mean": 32.45746,
+      "median": 32.3,
+      "min": 18.2,
+      "max": 67.1,
+      "q25": 27.5,
+      "q75": 36.6,
+      "mean_positive": 35.40677,
+      "mean_negative": 30.85967,
+      "warn_min": 5.975,
+      "warn_max": 79.325
+    },
+    "DiabetesPedigreeFunction": {
+      "mean": 0.47188,
+      "median": 0.3725,
+      "min": 0.078,
+      "max": 2.42,
+      "q25": 0.24375,
+      "q75": 0.62625,
+      "mean_positive": 0.5505,
+      "mean_negative": 0.42973,
+      "warn_min": -0.5075,
+      "warn_max": 3.0055
+    },
+    "Age": {
+      "mean": 33.24089,
+      "median": 29.0,
+      "min": 21.0,
+      "max": 81.0,
+      "q25": 24.0,
+      "q75": 41.0,
+      "mean_positive": 37.06716,
+      "mean_negative": 31.19,
+      "warn_min": 6.0,
+      "warn_max": 96.0
+    }
+  },
+  "sample_rows": {
+    "positive": [
+      {
+        "Pregnancies": 2.0,
+        "Glucose": 144.0,
+        "BloodPressure": 58.0,
+        "SkinThickness": 33.0,
+        "Insulin": 135.0,
+        "BMI": 31.6,
+        "DiabetesPedigreeFunction": 0.422,
+        "Age": 25.0
+      },
+      {
+        "Pregnancies": 11.0,
+        "Glucose": 138.0,
+        "BloodPressure": 74.0,
+        "SkinThickness": 26.0,
+        "Insulin": 144.0,
+        "BMI": 36.1,
+        "DiabetesPedigreeFunction": 0.557,
+        "Age": 50.0
+      },
+      {
+        "Pregnancies": 9.0,
+        "Glucose": 171.0,
+        "BloodPressure": 110.0,
+        "SkinThickness": 24.0,
+        "Insulin": 240.0,
+        "BMI": 45.4,
+        "DiabetesPedigreeFunction": 0.721,
+        "Age": 54.0
+      },
+      {
+        "Pregnancies": 7.0,
+        "Glucose": 178.0,
+        "BloodPressure": 84.0,
+        "SkinThickness": 0.0,
+        "Insulin": 0.0,
+        "BMI": 39.9,
+        "DiabetesPedigreeFunction": 0.331,
+        "Age": 41.0
+      },
+      {
+        "Pregnancies": 10.0,
+        "Glucose": 161.0,
+        "BloodPressure": 68.0,
+        "SkinThickness": 23.0,
+        "Insulin": 132.0,
+        "BMI": 25.5,
+        "DiabetesPedigreeFunction": 0.326,
+        "Age": 47.0
+      }
+    ],
+    "negative": [
+      {
+        "Pregnancies": 1.0,
+        "Glucose": 97.0,
+        "BloodPressure": 70.0,
+        "SkinThickness": 40.0,
+        "Insulin": 0.0,
+        "BMI": 38.1,
+        "DiabetesPedigreeFunction": 0.218,
+        "Age": 30.0
+      },
+      {
+        "Pregnancies": 5.0,
+        "Glucose": 78.0,
+        "BloodPressure": 48.0,
+        "SkinThickness": 0.0,
+        "Insulin": 0.0,
+        "BMI": 33.7,
+        "DiabetesPedigreeFunction": 0.654,
+        "Age": 25.0
+      },
+      {
+        "Pregnancies": 3.0,
+        "Glucose": 111.0,
+        "BloodPressure": 58.0,
+        "SkinThickness": 31.0,
+        "Insulin": 44.0,
+        "BMI": 29.5,
+        "DiabetesPedigreeFunction": 0.43,
+        "Age": 22.0
+      },
+      {
+        "Pregnancies": 2.0,
+        "Glucose": 129.0,
+        "BloodPressure": 84.0,
+        "SkinThickness": 0.0,
+        "Insulin": 0.0,
+        "BMI": 28.0,
+        "DiabetesPedigreeFunction": 0.284,
+        "Age": 27.0
+      },
+      {
+        "Pregnancies": 7.0,
+        "Glucose": 102.0,
+        "BloodPressure": 74.0,
+        "SkinThickness": 40.0,
+        "Insulin": 105.0,
+        "BMI": 37.2,
+        "DiabetesPedigreeFunction": 0.204,
+        "Age": 45.0
+      }
+    ]
+  },
+  "split_note": "Stratified 80:20 split (random_state=42); 5-fold stratified CV on the training set.",
+  "dataset": {
+    "rows": 768,
+    "features": 8,
+    "class_distribution": {
+      "0": 500,
+      "1": 268
+    },
+    "file": "data/raw/diabetes/diabetes.csv"
+  }
+}

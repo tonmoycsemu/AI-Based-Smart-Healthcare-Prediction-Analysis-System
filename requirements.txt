@@ -1,0 +1,17 @@
+# Python 3.12 or newer is required (numpy 2.5 and scipy 1.18 need 3.12+).
+# Versions are pinned so the saved models load with the same scikit-learn version (FR-ML-13).
+streamlit==1.67.0
+pandas==3.0.5
+numpy==2.5.3
+scipy==1.18.1
+scikit-learn==1.9.1
+joblib==1.6.0
+plotly==7.2.0
+matplotlib==3.11.2
+reportlab==5.0.1
+mysql-connector-python==26.10.0
+bcrypt==5.0.0
+pytest==9.1.1
+
+# Optional, only to open ml/EDA_and_Model_Evaluation.ipynb:
+# notebook
